@@ -86,4 +86,94 @@
  if(new URLSearchParams(location.search).get('service')==='website-development') selectDevelopment();
  document.addEventListener('click',event=>{if(event.target instanceof Element && event.target.closest('[data-service="development"],a[href*="service=website-development"]'))selectDevelopment();},true);
 })();
+/* Mavocado project enquiry confirmation */
+document.addEventListener('mavocado:form-success', event => {
+  if (event.detail?.kind !== 'project' || !window.HTMLDialogElement?.prototype.showModal) return;
 
+  let popup = document.querySelector('#mavocado-thank-you');
+  if (!popup) {
+    const style = document.createElement('style');
+    style.textContent = `
+      #mavocado-thank-you {
+        box-sizing: border-box;
+        position: fixed;
+        inset: 0;
+        margin: auto;
+        width: min(750px, calc(100% - 32px));
+        max-height: calc(100% - 32px);
+        overflow: auto;
+        padding: clamp(32px, 9vh, 88px) clamp(24px, 6vw, 52px);
+        border: 1px solid #353535;
+        border-radius: 30px;
+        background: #1c1c1c;
+        color: #f5f5f5;
+        text-align: left;
+      }
+      #mavocado-thank-you::backdrop { background: rgb(0 0 0 / 75%); }
+      #mavocado-thank-you .thanks-dot {
+        display: block;
+        width: 36px;
+        height: 36px;
+        margin-bottom: 32px;
+        border-radius: 50%;
+        background: #b8f019;
+      }
+      #mavocado-thank-you h2 {
+        margin: 0;
+        color: #f5f5f5;
+        font-size: clamp(32px, 7vw, 56px);
+        font-weight: 500;
+        line-height: 1.12;
+      }
+      #mavocado-thank-you p {
+        margin: 24px 0 32px;
+        color: #c7c7c7;
+        font-size: clamp(16px, 3vw, 20px);
+        line-height: 1.6;
+      }
+      #mavocado-thank-you a {
+        display: inline-block;
+        padding: 16px 22px;
+        background: #b8f019;
+        color: #171717;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      #mavocado-thank-you button {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        width: 44px;
+        height: 44px;
+        border: 0;
+        background: transparent;
+        color: #f5f5f5;
+        font-size: 24px;
+        cursor: pointer;
+      }
+      #mavocado-thank-you :focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: 3px;
+      }
+    `;
+    document.head.append(style);
+
+    popup = document.createElement('dialog');
+    popup.id = 'mavocado-thank-you';
+    popup.setAttribute('aria-labelledby', 'mavocado-thanks-title');
+    popup.setAttribute('aria-describedby', 'mavocado-thanks-copy');
+    popup.innerHTML = `
+      <button type="button" aria-label="Close confirmation" autofocus>×</button>
+      <span class="thanks-dot" aria-hidden="true"></span>
+      <h2 id="mavocado-thanks-title">Your message<br>is on its way.</h2>
+      <p id="mavocado-thanks-copy">Thanks for sharing your project. We’ll review your enquiry and reply to the email address you provided.</p>
+      <a href="./">Back to Homepage <span aria-hidden="true">→</span></a>
+    `;
+    popup.querySelector('button').addEventListener('click', () => popup.close());
+    document.body.append(popup);
+  }
+
+  queueMicrotask(() => {
+    if (!popup.open) popup.showModal();
+  });
+});
