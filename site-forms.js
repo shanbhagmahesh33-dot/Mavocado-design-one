@@ -165,8 +165,8 @@ document.addEventListener('mavocado:form-success', event => {
     popup.innerHTML = `
       <button type="button" aria-label="Close confirmation" autofocus>×</button>
       <span class="thanks-dot" aria-hidden="true"></span>
-      <h2 id="mavocado-thanks-title">Your message<br>is on its way.</h2>
-      <p id="mavocado-thanks-copy">Thanks for sharing your project. We’ll review your enquiry and reply to the email address you provided.</p>
+     <h2 id="mavocado-thanks-title">Thanks for getting in touch.</h2>
+<p id="mavocado-thanks-copy">We’ve received your project enquiry and will reply by email within 24 hours.</p>
       <a href="./">Back to Homepage <span aria-hidden="true">→</span></a>
     `;
     popup.querySelector('button').addEventListener('click', () => popup.close());
