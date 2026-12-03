@@ -1,0 +1,43 @@
+/* Keep the complete 3:2 device art visible on the new case-study pages. */
+.lime-macbook-case .case-cover,
+.lime-macbook-case .case-zoom,
+.lime-macbook-case .cs-shot {
+  background: #bcf012 !important;
+}
+
+.lime-macbook-case .case-cover img,
+.lime-macbook-case .cs-shot img {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  aspect-ratio: auto !important;
+  object-fit: contain !important;
+  transform: none !important;
+}
+
+.lime-macbook-case .case-zoom,
+.lime-macbook-case .cs-shot {
+  height: auto !important;
+  aspect-ratio: auto !important;
+  line-height: 0;
+}
+
+.lime-macbook-case .pip-palette {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.lime-macbook-case .related-work {
+  padding-inline: 24px !important;
+  box-sizing: border-box;
+}
+
+@media (max-width: 700px) {
+  .lime-macbook-case .pip-palette {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lime-macbook-case .related-work {
+    padding-inline: 20px !important;
+  }
+}
